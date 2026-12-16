@@ -1,0 +1,8 @@
+{
+  "name": "printesc-site",
+  "private": true,
+  "description": "Site de apresentação do PrintESC",
+  "dependencies": {
+    "nodemailer": "^7.0.0"
+  }
+}

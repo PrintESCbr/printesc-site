@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agendar demonstração — PrintESC</title>
+<meta name="description" content="Agende uma demonstração do PrintESC: bilhetagem, previsão de toner, portal de chamados sem login e agente sem administrador.">
+<meta name="theme-color" content="#03070F">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:#03070F;color:#FFFFFF;font-family:'Inter Tight',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:17px;line-height:1.5}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:2px solid #8DB4FF;outline-offset:3px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 40px}
+header{position:sticky;top:0;z-index:30;background:rgba(3,7,15,.72);backdrop-filter:saturate(160%) blur(16px);-webkit-backdrop-filter:saturate(160%) blur(16px);border-bottom:1px solid rgba(255,255,255,.07)}
+header .wrap{min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{display:inline-flex;align-items:center;min-height:44px;font-weight:700;font-size:22px;letter-spacing:-0.045em;color:#FFFFFF;text-decoration:none}
+.logo span{font-weight:500;color:#8DB4FF}
+.back{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:#AEBBD0;text-decoration:none;font-size:15px;font-weight:500;transition:color 160ms ease}
+.back:hover{color:#FFFFFF}
+main{position:relative;overflow:hidden}
+.glow{position:absolute;border-radius:50%;pointer-events:none;width:760px;height:520px;left:-260px;top:-180px;background:#2563EB;opacity:.28;filter:blur(110px)}
+.grid{position:relative;display:grid;grid-template-columns:.85fr 1.15fr;gap:72px;align-items:start;padding-top:88px;padding-bottom:120px}
+.intro{position:sticky;top:120px}
+.kick{display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:600;color:#8DB4FF}
+.kick i{width:8px;height:8px;border-radius:50%;background:#22C55E;box-shadow:0 0 0 4px rgba(34,197,94,.18)}
+h1{margin:18px 0 0;font-size:60px;line-height:1;letter-spacing:-0.05em;font-weight:700}
+h1 span{color:#7A8BA3}
+.lead{margin:22px 0 0;font-size:20px;color:#AEBBD0;max-width:460px}
+.steps{margin:40px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:18px;max-width:440px}
+.steps li{display:grid;grid-template-columns:36px 1fr;gap:14px;align-items:start;color:#CDD6E3}
+.steps b{display:block;color:#FFFFFF;font-weight:600}
+.steps .n{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);font-weight:600;color:#8DB4FF}
+.card{background:#FFFFFF;color:#0A1F44;border-radius:28px;padding:44px;box-shadow:0 40px 90px -40px rgba(37,99,235,.6)}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+fieldset+fieldset{margin-top:36px;padding-top:32px;border-top:1px solid #E6EBF2}
+legend{float:left;width:100%;padding:0;font-size:20px;font-weight:700;letter-spacing:-0.02em}
+.fields{clear:both;padding-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:18px 18px}
+.full{grid-column:1/-1}
+.f label,.f .lbl{display:block;font-size:15px;font-weight:600;margin-bottom:8px}
+.f .opt{font-weight:400;color:#7A8BA3}
+.f input,.f select,.f textarea{width:100%;min-height:52px;border-radius:12px;border:1px solid #C9D3E2;background:#F7F9FC;padding:0 14px;font:inherit;font-size:17px;color:#0A1F44;transition:border-color 160ms ease,box-shadow 160ms ease,background-color 160ms ease;-webkit-appearance:none;appearance:none}
+.f select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%230A1F44' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-size:16px;padding-right:40px}
+.f textarea{min-height:120px;padding:12px 14px;resize:vertical;line-height:1.45}
+.f input:focus,.f select:focus,.f textarea:focus{outline:none;border-color:#2563EB;background:#FFFFFF;box-shadow:0 0 0 4px rgba(37,99,235,.16)}
+.f.bad input,.f.bad select{border-color:#DC2626;background:#FFF7F7}
+.err{display:none;margin-top:6px;font-size:14px;color:#B91C1C}
+.f.bad .err{display:block}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;width:1px;height:1px}
+.chip span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #C9D3E2;background:#F7F9FC;font-size:15px;font-weight:500;cursor:pointer;transition:background-color 160ms ease,border-color 160ms ease,color 160ms ease}
+.chip input:checked+span{background:#0A1F44;border-color:#0A1F44;color:#FFFFFF}
+.chip input:focus-visible+span{outline:2px solid #2563EB;outline-offset:2px}
+.other{margin-top:12px;display:none}
+.other.on{display:block}
+.consent{margin-top:32px;position:relative;display:grid;grid-template-columns:24px 1fr;gap:12px;align-items:start;padding:18px;border-radius:16px;background:#F5F7FB}
+.consent input{width:22px;height:22px;margin:2px 0 0;accent-color:#2563EB;cursor:pointer}
+.consent label{font-size:15px;color:#33465F;cursor:pointer}
+.consent label::before{content:"";position:absolute;inset:0;border-radius:16px}
+.consent a{position:relative;z-index:1}
+.consent a{color:#0A1F44;font-weight:600}
+.consent.bad{box-shadow:inset 0 0 0 1px #DC2626;background:#FFF7F7}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.send{margin-top:24px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 32px;border-radius:10px;border:0;background:#0A1F44;color:#FFFFFF;font:inherit;font-size:17px;font-weight:600;cursor:pointer;transition:transform 160ms cubic-bezier(0.23,1,0.32,1),background-color 200ms ease,opacity 200ms ease;-webkit-tap-highlight-color:transparent}
+.btn:hover{background:#1E3A5F}
+.btn:active{transform:scale(0.97)}
+.btn[disabled]{opacity:.6;cursor:progress}
+.spin{width:18px;height:18px;border-radius:50%;border:2px solid rgba(255,255,255,.35);border-top-color:#FFFFFF;animation:spin 700ms linear infinite;display:none}
+.btn[disabled] .spin{display:block}
+@keyframes spin{to{transform:rotate(360deg)}}
+.note{font-size:14px;color:#7A8BA3}
+.alert{display:none;margin-top:18px;padding:14px 16px;border-radius:12px;background:#FEF2F2;color:#991B1B;font-size:15px}
+.alert.on{display:block}
+.alert a{font-weight:600}
+.done{display:none;text-align:center;padding:40px 8px}
+.done.on{display:block}
+.done .ok{width:64px;height:64px;margin:0 auto;border-radius:50%;display:grid;place-items:center;background:#DBE7FF;color:#2563EB}
+.done h2{margin:22px 0 0;font-size:36px;letter-spacing:-0.04em;line-height:1.05}
+.done p{margin:14px auto 0;max-width:420px;color:#5A6E8A}
+.done .btn{margin-top:28px;text-decoration:none}
+footer{border-top:1px solid rgba(255,255,255,.07);padding:28px 0 36px;color:#7A8BA3;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;align-items:center}
+footer a{color:#CDD6E3;text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+@media (max-width:900px){
+.wrap{padding:0 20px}
+.grid{grid-template-columns:1fr;gap:40px;padding-top:48px;padding-bottom:72px}
+.intro{position:static}
+h1{font-size:42px}
+.lead{font-size:18px}
+.steps{margin-top:28px}
+.card{padding:28px 20px;border-radius:22px;margin:0 -4px}
+.fields{grid-template-columns:1fr}
+.btn{width:100%}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none !important;animation:none !important}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="logo" href="/">Print<span>ESC</span></a><a class="back" href="/"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg>Voltar ao site</a></div></header>
+<main>
+<div class="glow" aria-hidden="true"></div>
+<div class="wrap grid">
+<section class="intro">
+<span class="kick"><i></i>Demonstração com a equipe PrintESC</span>
+<h1>Veja a sua operação no PrintESC. <span>Antes de decidir.</span></h1>
+<p class="lead">Preencha os dados abaixo e a nossa equipe entra em contato para marcar um horário.</p>
+<ul class="steps">
+<li><span class="n">1</span><div><b>Você envia o pedido</b>Leva menos de dois minutos.</div></li>
+<li><span class="n">2</span><div><b>Combinamos o horário</b>Pelo WhatsApp ou por e-mail, como for melhor para você.</div></li>
+<li><span class="n">3</span><div><b>Mostramos o painel de verdade</b>Bilhetagem, previsão de toner, portal de chamados e agente, aplicados ao seu tipo de operação.</div></li>
+</ul>
+</section>
+
+<section class="card" aria-label="Formulário de demonstração">
+<form id="f" novalidate>
+<fieldset>
+<legend>Seus dados</legend>
+<div class="fields">
+<div class="f full"><label for="nome">Nome completo</label><input id="nome" name="nome" autocomplete="name" required maxlength="120"><div class="err">Informe o seu nome.</div></div>
+<div class="f"><label for="email">E-mail de trabalho</label><input id="email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="160"><div class="err">Informe um e-mail válido.</div></div>
+<div class="f"><label for="whatsapp">WhatsApp</label><input id="whatsapp" name="whatsapp" type="tel" autocomplete="tel-national" inputmode="tel" placeholder="(11) 91234-5678" required maxlength="20"><div class="err">Informe o número com DDD.</div></div>
+<div class="f full"><label for="cargo">Cargo</label><select id="cargo" name="cargo" required><option value="">Selecione</option><option>Sócio ou diretor</option><option>Gerente comercial</option><option>Gerente de operações ou técnico</option><option>Técnico</option><option>Financeiro ou administrativo</option><option>Outro</option></select><div class="err">Escolha o seu cargo.</div><div class="other" id="cargo-outro-box"><input id="cargo_outro" name="cargo_outro" aria-label="Qual é o seu cargo?" placeholder="Qual é o seu cargo?" maxlength="80"></div></div>
+</div>
+</fieldset>
+
+<fieldset>
+<legend>Sua empresa</legend>
+<div class="fields">
+<div class="f"><label for="empresa">Nome da empresa</label><input id="empresa" name="empresa" autocomplete="organization" required maxlength="140"><div class="err">Informe o nome da empresa.</div></div>
+<div class="f"><label for="cnpj">CNPJ <span class="opt">(opcional)</span></label><input id="cnpj" name="cnpj" inputmode="numeric" placeholder="00.000.000/0000-00" maxlength="18"><div class="err">Confira o CNPJ.</div></div>
+<div class="f"><label for="cidade">Cidade</label><input id="cidade" name="cidade" autocomplete="address-level2" required maxlength="80"><div class="err">Informe a cidade.</div></div>
+<div class="f"><label for="uf">Estado</label><select id="uf" name="uf" autocomplete="address-level1" required><option value="">Selecione</option><option>AC</option><option>AL</option><option>AP</option><option>AM</option><option>BA</option><option>CE</option><option>DF</option><option>ES</option><option>GO</option><option>MA</option><option>MT</option><option>MS</option><option>MG</option><option>PA</option><option>PB</option><option>PR</option><option>PE</option><option>PI</option><option>RJ</option><option>RN</option><option>RS</option><option>RO</option><option>RR</option><option>SC</option><option>SP</option><option>SE</option><option>TO</option></select><div class="err">Escolha o estado.</div></div>
+<div class="f full" id="eq-box"><span class="lbl" id="eq-l">Quantos equipamentos vocês gerenciam?</span><div class="chips" role="radiogroup" aria-labelledby="eq-l"><label class="chip"><input type="radio" name="equipamentos" value="Até 300" required><span>Até 300</span></label><label class="chip"><input type="radio" name="equipamentos" value="301 a 1.285"><span>301 a 1.285</span></label><label class="chip"><input type="radio" name="equipamentos" value="1.286 a 3.333"><span>1.286 a 3.333</span></label><label class="chip"><input type="radio" name="equipamentos" value="3.334 ou mais"><span>3.334 ou mais</span></label></div><div class="err">Escolha uma faixa.</div></div>
+<div class="f full"><span class="lbl" id="sis-l">O que usam hoje para ler contadores? <span class="opt">(opcional)</span></span><div class="chips" role="radiogroup" aria-labelledby="sis-l"><label class="chip"><input type="radio" name="sistema" value="Nada ou planilha"><span>Nada ou planilha</span></label><label class="chip"><input type="radio" name="sistema" value="Outro sistema"><span>Outro sistema</span></label></div><div class="other" id="sis-outro-box"><input id="sistema_outro" name="sistema_outro" aria-label="Qual sistema?" placeholder="Qual sistema?" maxlength="80"></div></div>
+<div class="f full"><span class="lbl" id="hor-l">Melhor horário para conversar <span class="opt">(opcional)</span></span><div class="chips" role="radiogroup" aria-labelledby="hor-l"><label class="chip"><input type="radio" name="horario" value="Manhã"><span>Manhã</span></label><label class="chip"><input type="radio" name="horario" value="Tarde"><span>Tarde</span></label></div></div>
+<div class="f full"><label for="mensagem">Mensagem <span class="opt">(opcional)</span></label><textarea id="mensagem" name="mensagem" maxlength="2000" placeholder="Conte um pouco da sua operação, se quiser."></textarea></div>
+</div>
+</fieldset>
+
+<div class="hp" aria-hidden="true"><label for="site">Não preencha</label><input id="site" name="site" tabindex="-1" autocomplete="off"></div>
+
+<div class="consent" id="consent-box"><input type="checkbox" id="consentimento" name="consentimento" value="sim"><label for="consentimento" id="consent-text">Autorizo a PrintESC a entrar em contato comigo por WhatsApp e e-mail sobre a demonstração e o PrintESC. Posso pedir para parar quando quiser. Li a <a href="/privacidade" target="_blank" rel="noopener">política de privacidade</a>.</label></div>
+<div class="err" id="consent-err" style="margin-top:8px;color:#B91C1C;font-size:14px">Para entrarmos em contato, marque a autorização acima.</div>
+
+<div class="send"><button class="btn" type="submit" id="btn"><span class="spin" aria-hidden="true"></span><span id="btn-t">Pedir demonstração</span></button><span class="note">Seus dados são usados só para responder a este pedido.</span></div>
+<div class="alert" id="alert" role="alert"></div>
+</form>
+
+<div class="done" id="done" tabindex="-1">
+<div class="ok"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 10 17 19 7"/></svg></div>
+<h2>Recebemos o seu pedido.</h2>
+<p>A equipe PrintESC vai entrar em contato pelo WhatsApp ou por e-mail para combinar o horário da demonstração.</p>
+<a class="btn" href="/">Voltar ao site</a>
+</div>
+</section>
+</div>
+</main>
+<footer><div class="wrap"><span>© 2026 PrintESC — Plataforma de Gestão Administrativa e Operacional para Outsourcing de Impressão</span><a href="/privacidade">Política de privacidade</a></div></footer>
+
+<script>
+(function(){
+var f=document.getElementById('f'),btn=document.getElementById('btn'),alertBox=document.getElementById('alert');
+var started=Date.now();
+function digits(v){return (v||'').replace(/\D/g,'');}
+var wa=document.getElementById('whatsapp');
+wa.addEventListener('input',function(){var d=digits(wa.value).slice(0,11),o='';if(d.length>0)o='('+d.slice(0,2);if(d.length>=3)o+=') '+(d.length===11?d.slice(2,7)+(d.length>7?'-'+d.slice(7):''):d.slice(2,6)+(d.length>6?'-'+d.slice(6):''));wa.value=o;});
+var cn=document.getElementById('cnpj');
+cn.addEventListener('input',function(){var d=digits(cn.value).slice(0,14),o=d.slice(0,2);if(d.length>2)o+='.'+d.slice(2,5);if(d.length>5)o+='.'+d.slice(5,8);if(d.length>8)o+='/'+d.slice(8,12);if(d.length>12)o+='-'+d.slice(12);cn.value=o;});
+var cargo=document.getElementById('cargo');
+cargo.addEventListener('change',function(){document.getElementById('cargo-outro-box').classList.toggle('on',cargo.value==='Outro');});
+f.addEventListener('change',function(e){if(e.target.name==='sistema')document.getElementById('sis-outro-box').classList.toggle('on',e.target.value==='Outro sistema');var p=e.target.closest('.f');if(p)p.classList.remove('bad');if(e.target.id==='consentimento'){document.getElementById('consent-box').classList.remove('bad');document.getElementById('consent-err').style.display='';}});
+f.addEventListener('input',function(e){var p=e.target.closest('.f');if(p)p.classList.remove('bad');});
+function cnpjOk(c){c=digits(c);if(!c)return true;if(c.length!==14||/^(\d)\1+$/.test(c))return false;function dv(n){var s=0,p=n-7;for(var i=0;i<n;i++){s+=+c[i]*p--;if(p<2)p=9;}var r=s%11;return r<2?0:11-r;}return dv(12)===+c[12]&&dv(13)===+c[13];}
+function mark(id,bad){var el=document.getElementById(id);var p=el.closest('.f');if(p)p.classList.toggle('bad',bad);return bad;}
+function validate(){
+var first=null,bad;
+function chk(id,cond){bad=mark(id,!cond);if(bad&&!first)first=document.getElementById(id);}
+chk('nome',f.nome.value.trim().length>=3);
+chk('email',/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(f.email.value.trim()));
+var w=digits(f.whatsapp.value);chk('whatsapp',w.length===10||w.length===11);
+chk('cargo',!!f.cargo.value);
+chk('empresa',f.empresa.value.trim().length>=2);
+chk('cnpj',cnpjOk(f.cnpj.value));
+chk('cidade',f.cidade.value.trim().length>=2);
+chk('uf',!!f.uf.value);
+var eq=f.querySelector('input[name=equipamentos]:checked');var eb=document.getElementById('eq-box');eb.classList.toggle('bad',!eq);if(!eq&&!first)first=eb.querySelector('input');
+var c=f.consentimento.checked;document.getElementById('consent-box').classList.toggle('bad',!c);document.getElementById('consent-err').style.display=c?'':'block';if(!c&&!first)first=f.consentimento;
+if(first){first.focus({preventScroll:true});first.scrollIntoView({behavior:'smooth',block:'center'});return false;}
+return true;}
+f.addEventListener('submit',function(e){
+e.preventDefault();alertBox.classList.remove('on');
+if(!validate())return;
+var data={};new FormData(f).forEach(function(v,k){data[k]=typeof v==='string'?v.trim():v;});
+data.consentimento=f.consentimento.checked;
+data.texto_consentimento=document.getElementById('consent-text').textContent.trim();
+data.tempo=Math.round((Date.now()-started)/1000);
+data.pagina=location.href;
+btn.disabled=true;document.getElementById('btn-t').textContent='Enviando…';
+fetch('/api/demonstracao',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
+.then(function(r){return r.json().catch(function(){return {ok:false};}).then(function(j){if(!r.ok||!j.ok)throw new Error(j.erro||'');});})
+.then(function(){f.style.display='none';var d=document.getElementById('done');d.classList.add('on');d.focus({preventScroll:true});d.scrollIntoView({behavior:'smooth',block:'center'});})
+.catch(function(err){alertBox.innerHTML=(err.message?err.message+' ':'Não conseguimos enviar agora. ')+'Tente de novo em instantes ou escreva para <a href="mailto:dev@printesc.com">dev@printesc.com</a>.';alertBox.classList.add('on');})
+.finally(function(){btn.disabled=false;document.getElementById('btn-t').textContent='Pedir demonstração';});
+});
+})();
+</script>
+</body>
+</html>
