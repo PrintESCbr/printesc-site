@@ -147,7 +147,7 @@ h1{font-size:42px}
 
 <div class="hp" aria-hidden="true"><label for="site">Não preencha</label><input id="site" name="site" tabindex="-1" autocomplete="off"></div>
 
-<div class="consent" id="consent-box"><input type="checkbox" id="consentimento" name="consentimento" value="sim"><label for="consentimento" id="consent-text">Autorizo a PrintESC a entrar em contato comigo por WhatsApp e e-mail sobre a demonstração e o PrintESC. Posso pedir para parar quando quiser. Li a <a href="/privacidade" target="_blank" rel="noopener">política de privacidade</a>.</label></div>
+<div class="consent" id="consent-box"><input type="checkbox" id="consentimento" name="consentimento" value="sim"><label for="consentimento" id="consent-text">Autorizo a PrintESC a entrar em contato comigo por WhatsApp e e-mail sobre a demonstração e o PrintESC. Posso pedir para parar quando quiser. Li a <a href="/privacidade">política de privacidade</a>.</label></div>
 <div class="err" id="consent-err" style="margin-top:8px;color:#B91C1C;font-size:14px">Para entrarmos em contato, marque a autorização acima.</div>
 
 <div class="send"><button class="btn" type="submit" id="btn"><span class="spin" aria-hidden="true"></span><span id="btn-t">Pedir demonstração</span></button><span class="note">Seus dados são usados só para responder a este pedido.</span></div>
@@ -212,5 +212,5 @@ fetch('/api/demonstracao',{method:'POST',headers:{'Content-Type':'application/js
 });
 })();
 </script>
-</body>
+<script src="/privacidade-janela.js" defer></script></body>
 </html>
